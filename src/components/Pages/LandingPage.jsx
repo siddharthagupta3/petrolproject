@@ -10,7 +10,7 @@ export default function LandingPage({ onFindPump, onStationLogin }) {
           <div className="hero-left">
             <span className="hero-tag">
               <Zap size={14} className="animate-pulse" />
-              OctaneFlow — Fuel station platform
+              <span className="hero-tag-text">OctaneFlow — Fuel station platform</span>
             </span>
             <h1 className="hero-title">
               One platform for <span className="text-gradient">drivers</span> and{' '}
@@ -34,7 +34,7 @@ export default function LandingPage({ onFindPump, onStationLogin }) {
                 {onFindPump && (
                   <button type="button" onClick={onFindPump} className="btn-premium flex-center audience-card-btn">
                     <MapPin size={18} />
-                    Open Pump Locator
+                    <span className="btn-text">Open Pump Locator</span>
                   </button>
                 )}
               </div>
@@ -49,7 +49,7 @@ export default function LandingPage({ onFindPump, onStationLogin }) {
                 {onStationLogin && (
                   <button type="button" onClick={onStationLogin} className="btn-outline flex-center audience-card-btn">
                     <Fuel size={18} />
-                    Station login
+                    <span className="btn-text">Station login</span>
                   </button>
                 )}
               </div>

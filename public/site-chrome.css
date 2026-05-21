@@ -259,6 +259,7 @@ body.has-ticker .scroll-progress {
   font-family: inherit;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  max-width: 200px;
 }
 
 .octane-fab-action:hover {
@@ -271,6 +272,7 @@ body.has-ticker .scroll-progress {
   width: 20px;
   text-align: center;
   color: #00d2ff;
+  flex-shrink: 0;
 }
 
 .octane-fab-action--accent i {
@@ -316,6 +318,7 @@ body.has-ticker .scroll-progress {
   opacity: 0;
   transition: opacity 0.2s;
   pointer-events: none;
+  white-space: nowrap;
 }
 
 .octane-fab-wrap:not(.is-open) .octane-fab-label {
@@ -338,6 +341,18 @@ body.has-ticker .scroll-progress {
   .octane-fab-wrap {
     right: 16px;
     bottom: 16px;
+  }
+
+  .octane-fab-toggle {
+    width: 52px;
+    height: 52px;
+    font-size: 1.2rem;
+  }
+
+  .octane-fab-action {
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    max-width: 180px;
   }
 
   .octane-fab-label {
