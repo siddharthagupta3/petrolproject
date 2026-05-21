@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⛽</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="OctaneFlow — Find nearest petrol pumps with GPS or manage your fuel station operations." />
+    <title>OctaneFlow - Smart Fuel Station & Logistics Tracker</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/site-chrome.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
+    <style>
+      html, body { min-height: 100%; margin: 0; }
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background: #070a13;
+      }
+      #root { flex: 1; display: flex; flex-direction: column; }
+    </style>
+  </head>
+  <body>
+    <!-- Feature 1: Live announcement ticker -->
+    <div class="octane-ticker" aria-hidden="true">
+      <div class="octane-ticker-track">
+        <span class="octane-ticker-item"><span class="octane-ticker-dot"></span> Live GPS petrol pump locator</span>
+        <span class="octane-ticker-item"><i class="fa-solid fa-gas-pump"></i> No login required for drivers</span>
+        <span class="octane-ticker-item"><i class="fa-solid fa-building"></i> Station owners — secure dashboard login</span>
+        <span class="octane-ticker-item"><i class="fa-solid fa-chart-line"></i> Real-time stock & logistics tracking</span>
+        <span class="octane-ticker-item"><span class="octane-ticker-dot"></span> Live GPS petrol pump locator</span>
+        <span class="octane-ticker-item"><i class="fa-solid fa-gas-pump"></i> No login required for drivers</span>
+        <span class="octane-ticker-item"><i class="fa-solid fa-building"></i> Station owners — secure dashboard login</span>
+        <span class="octane-ticker-item"><i class="fa-solid fa-chart-line"></i> Real-time stock & logistics tracking</span>
+      </div>
+    </div>
+
+    <!-- Feature 2: Scroll progress indicator -->
+    <div class="scroll-progress" id="scroll-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+    <div id="root"></div>
+
+    <!-- Feature 3: Cookie consent -->
+    <aside class="cookie-banner" id="cookie-banner" role="dialog" aria-labelledby="cookie-title">
+      <div class="cookie-banner-icon" aria-hidden="true">
+        <i class="fa-solid fa-cookie-bite"></i>
+      </div>
+      <div class="cookie-banner-body">
+        <h4 id="cookie-title">We value your privacy</h4>
+        <p>OctaneFlow uses cookies for session preferences and location features. By continuing, you agree to our privacy practices.</p>
+        <div class="cookie-banner-actions">
+          <button type="button" class="cookie-btn cookie-btn-accept" data-cookie-accept>Accept all</button>
+          <button type="button" class="cookie-btn cookie-btn-decline" data-cookie-decline>Essential only</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Feature 4: Back to top -->
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Feature 5: Quick action floating menu -->
+    <div class="octane-fab-wrap" id="octane-fab-wrap">
+      <span class="octane-fab-label">Quick menu</span>
+      <div class="octane-fab-menu" role="menu">
+        <button type="button" class="octane-fab-action octane-fab-action--accent" data-nav="find-pump" role="menuitem">
+          <i class="fa-solid fa-location-crosshairs"></i>
+          Find nearest pump
+        </button>
+        <button type="button" class="octane-fab-action" data-nav="login" role="menuitem">
+          <i class="fa-solid fa-building"></i>
+          Station login
+        </button>
+        <button type="button" class="octane-fab-action" data-nav="home" role="menuitem">
+          <i class="fa-solid fa-house"></i>
+          Home
+        </button>
+        <button type="button" class="octane-fab-action" data-nav="features" role="menuitem">
+          <i class="fa-solid fa-star"></i>
+          Features
+        </button>
+      </div>
+      <button type="button" class="octane-fab-toggle" aria-label="Open quick menu" aria-expanded="false" aria-haspopup="true">
+        <i class="fa-solid fa-plus"></i>
+      </button>
+    </div>
+
+    <footer class="site-footer" id="site-footer">
+      <div class="site-footer-inner">
+        <div class="site-footer-social">
+          <a href="https://github.com/siddharthagupta3" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub — siddharthagupta3">
+            <i class="fa-brands fa-github icon-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/siddharthagupta3" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn — siddharthagupta3">
+            <i class="fa-brands fa-linkedin-in icon-linkedin"></i>
+          </a>
+          <a href="https://twitter.com/siddharthagupta3" target="_blank" rel="noopener noreferrer" aria-label="Twitter" title="Twitter — siddharthagupta3">
+            <i class="fa-brands fa-twitter icon-twitter"></i>
+          </a>
+          <a href="https://www.instagram.com/siddharthagupta3" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram — siddharthagupta3">
+            <i class="fa-brands fa-instagram icon-instagram"></i>
+          </a>
+          <a href="mailto:siddharthagupta617@gmail.com" aria-label="Email" title="siddharthagupta617@gmail.com">
+            <i class="fa-solid fa-envelope icon-email"></i>
+          </a>
+          <a href="https://www.youtube.com/@siddharthagupta3" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube — siddharthagupta3">
+            <i class="fa-brands fa-youtube icon-youtube"></i>
+          </a>
+        </div>
+
+        <div class="site-footer-main">
+          <div class="site-footer-col">
+            <h3>Quick Links</h3>
+            <ul class="site-footer-links">
+              <li><a href="#home" data-nav="home">Home</a></li>
+              <li><a href="#find-pump" data-nav="find-pump">Find Pump</a></li>
+              <li><a href="#login" data-nav="login">Station Login</a></li>
+              <li><a href="#features" data-nav="features">Features</a></li>
+              <li><a href="mailto:siddharthagupta617@gmail.com">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="site-footer-col site-footer-newsletter">
+            <h3>Newsletter</h3>
+            <p>Subscribe to receive updates and latest news direct to your inbox.</p>
+            <form class="site-footer-form" id="newsletter-form">
+              <div class="site-footer-input-wrap">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" class="site-footer-input" placeholder="siddharthagupta617@gmail.com" required aria-label="Email address" />
+              </div>
+              <button type="submit" class="site-footer-subscribe">
+                <i class="fa-solid fa-paper-plane"></i>
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="site-footer-legal-block">
+          <p class="site-footer-copyright">
+            &copy; <span id="footer-year">2026</span>
+            <span class="name-script">Siddhartha</span>. All rights reserved.
+          </p>
+          <div class="site-footer-legal-links">
+            <a href="#" data-nav="home">Privacy Policy</a>
+            <a href="#" data-nav="home">Terms of Service</a>
+            <a href="#" data-nav="home" id="cookies-settings-link">Cookies Settings</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer-credit">Designed by Siddhartha Gupta</div>
+    </footer>
+
+    <script type="module" src="/src/main.jsx"></script>
+    <script src="/site-chrome.js"></script>
+    <script>
+      document.getElementById('cookies-settings-link')?.addEventListener('click', function (e) {
+        e.preventDefault();
+        localStorage.removeItem('octaneflow_cookie_consent');
+        document.getElementById('cookie-banner')?.classList.remove('is-hidden');
+      });
+    </script>
+  </body>
+</html>
