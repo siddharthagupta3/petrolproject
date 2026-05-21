@@ -50,6 +50,10 @@
   height: 80px;
 }
 
+body.has-ticker .navbar {
+  top: 36px;
+}
+
 .nav-container {
   display: flex;
   justify-content: space-between;

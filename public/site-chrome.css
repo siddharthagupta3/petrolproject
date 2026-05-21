@@ -60,10 +60,6 @@ body.has-ticker {
   padding-top: 36px;
 }
 
-body.has-ticker .navbar {
-  top: 36px;
-}
-
 /* 2 — Scroll progress bar */
 .scroll-progress {
   position: fixed;
